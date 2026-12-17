@@ -1,0 +1,15 @@
+# Installed packages (anyone can re-create them with "npm install")
+node_modules
+
+# Build output (Vercel builds it again on its side)
+dist
+
+# Local environment values
+.env
+.env.local
+
+# Logs and editor files
+*.log
+.DS_Store
+.vscode
+.idea

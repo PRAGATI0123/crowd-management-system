@@ -1,0 +1,991 @@
+/* ---------- Design tokens (colours taken from the Figma screenshot) ---------- */
+:root {
+  --color-sidebar: #0f3b3c;        /* dark teal sidebar */
+  --color-sidebar-active: #4b6667; /* selected menu item */
+  --color-primary: #2a8c86;        /* teal used for charts and buttons */
+  --color-page-bg: #f4f6f7;        /* light grey page background */
+  --color-card-bg: #ffffff;        /* white cards */
+  --color-text: #1f2933;           /* main text */
+  --color-text-muted: #6b7280;     /* secondary text */
+  --color-border: #e5e7eb;         /* card and input borders */
+  --color-up: #16a34a;             /* green "more than yesterday" */
+  --color-down: #dc2626;           /* red "less than yesterday" */
+
+  --radius: 8px;
+  --font-family: 'IBM Plex Sans', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+}
+
+/* ---------- Basic reset ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-family);
+  background: var(--color-page-bg);
+  color: var(--color-text);
+}
+
+/* Form controls don't inherit the page font by default. */
+button,
+input {
+  font: inherit;
+}
+
+/* ---------- Logo ---------- */
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--color-sidebar); /* colour of the arcs inside the white circle */
+}
+
+.logo-icon {
+  width: 30px;
+  height: 30px;
+}
+
+.logo-text {
+  color: #ffffff;
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: -0.5px;
+}
+
+/* ---------- Buttons ---------- */
+.btn-primary {
+  width: 100%;
+  padding: 10px 16px;
+  border: none;
+  border-radius: 6px;
+  background: var(--color-primary);
+  color: #ffffff;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: #237570;
+}
+
+.btn-primary:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+/* ---------- Login page (brief 5.1) ---------- */
+.login-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  gap: 40px;
+  padding: 40px;
+  /* Dark teal gradient in place of the office photo from Figma. */
+  background: linear-gradient(135deg, #1d2b2b 0%, #0f3b3c 60%, #2a3a3a 100%);
+}
+
+.login-welcome {
+  margin: 0;
+  color: #ffffff;
+  font-size: 32px;
+  font-weight: 500;
+  line-height: 1.3;
+}
+
+.login-card {
+  width: 100%;
+  max-width: 380px;
+  background: var(--color-card-bg);
+  border-radius: var(--radius);
+  overflow: hidden; /* keeps the header inside the rounded corners */
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+}
+
+.login-card-header {
+  display: flex;
+  justify-content: center;
+  padding: 28px 16px;
+  background: linear-gradient(135deg, #0f3b3c, #1c6b66);
+}
+
+.login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 24px;
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.form-field label {
+  font-size: 13px;
+  color: var(--color-text-muted);
+}
+
+.required {
+  color: var(--color-down);
+}
+
+.form-field input {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+  color: var(--color-text);
+  outline: none;
+}
+
+.form-field input:focus {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px rgba(42, 140, 134, 0.15);
+}
+
+.form-field input[aria-invalid='true'] {
+  border-color: var(--color-down);
+}
+
+.password-wrapper {
+  position: relative;
+}
+
+.password-wrapper input {
+  padding-right: 44px; /* room for the eye button */
+}
+
+.password-toggle {
+  position: absolute;
+  top: 50%;
+  right: 8px;
+  transform: translateY(-50%);
+  display: flex;
+  padding: 4px;
+  border: none;
+  background: transparent;
+  color: var(--color-text-muted);
+  cursor: pointer;
+}
+
+.password-toggle:hover {
+  color: var(--color-text);
+}
+
+.form-error {
+  margin: 0;
+  padding: 8px 12px;
+  border-radius: 6px;
+  background: #fdecec;
+  color: var(--color-down);
+  font-size: 13px;
+}
+
+/* Narrow screens: stack the welcome text above the card. */
+@media (max-width: 800px) {
+  .login-page {
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .login-welcome {
+    font-size: 24px;
+    text-align: center;
+  }
+}
+
+/* ---------- App layout: sidebar on the left, header + page on the right ---------- */
+.app-layout {
+  display: flex;
+  min-height: 100vh;
+}
+
+.app-main {
+  flex: 1; /* take all the width the sidebar leaves */
+  min-width: 0; /* lets wide tables/charts shrink instead of overflowing */
+  display: flex;
+  flex-direction: column;
+}
+
+.page-content {
+  flex: 1;
+  padding: 24px 32px;
+}
+
+.page-title {
+  margin: 0 0 20px;
+  font-size: 22px;
+  font-weight: 500;
+}
+
+/* Title on the left, controls (e.g. the day picker) on the right */
+.page-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+.page-header .page-title {
+  margin: 0;
+}
+
+.section-title {
+  margin: 24px 0 12px;
+  font-size: 18px;
+  font-weight: 500;
+}
+
+.loading-text {
+  color: var(--color-text-muted);
+}
+
+.error-box,
+.empty-box {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 20px;
+  border-radius: var(--radius);
+}
+
+.error-box {
+  background: #fdecec;
+  color: var(--color-down);
+}
+
+.empty-box {
+  margin-top: 16px;
+  justify-content: center;
+  background: var(--color-card-bg);
+  color: var(--color-text-muted);
+}
+
+.btn-secondary {
+  padding: 8px 14px;
+  border: 1px solid currentColor;
+  border-radius: 6px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+/* While new data loads, fade the old data instead of hiding it */
+.dashboard.is-loading {
+  opacity: 0.5;
+  pointer-events: none;
+  transition: opacity 0.2s;
+}
+
+/* ---------- Day picker ("Today" button in Figma) ---------- */
+.day-select {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.day-select svg {
+  position: absolute;
+  left: 12px;
+  pointer-events: none;
+}
+
+.day-select select {
+  appearance: none;
+  min-width: 160px;
+  padding: 9px 14px 9px 40px;
+  border: 1px solid #c4c9cf;
+  border-radius: 6px;
+  background: var(--color-card-bg);
+  color: var(--color-text);
+  font: inherit;
+  cursor: pointer;
+}
+
+/* ---------- Summary cards ---------- */
+.stats-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.stat-card,
+.chart-card {
+  padding: 20px;
+  border-radius: var(--radius);
+  background: var(--color-card-bg);
+}
+
+.stat-title {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.stat-value {
+  margin: 12px 0;
+  font-size: 30px;
+  font-weight: 500;
+}
+
+.stat-change {
+  display: flex;
+  flex-direction: column; /* icon above the text, as in Figma */
+  gap: 2px;
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: 14px;
+}
+
+.trend-up {
+  color: var(--color-up);
+}
+
+.trend-down {
+  color: var(--color-down);
+}
+
+/* ---------- Charts ---------- */
+.chart-card {
+  margin-top: 16px;
+}
+
+.chart-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+.chart-title {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.chart-legend {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--color-text-muted);
+  font-size: 13px;
+}
+
+.legend-dot {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  margin-left: 8px;
+  border-radius: 50%;
+}
+
+.demographics-row {
+  display: grid;
+  grid-template-columns: minmax(240px, 1fr) 2.5fr;
+  gap: 16px;
+}
+
+.demographics-row .chart-card {
+  margin-top: 0;
+}
+
+.donut-wrapper {
+  position: relative; /* the centre text is positioned on top of the chart */
+  margin-top: 12px;
+}
+
+.donut-center {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  font-size: 13px;
+  color: var(--color-text-muted);
+}
+
+.donut-center strong {
+  color: var(--color-text);
+  font-size: 18px;
+}
+
+.donut-legend {
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.donut-legend li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 8px;
+  font-size: 14px;
+}
+
+.donut-legend .legend-dot {
+  margin-left: 0;
+}
+
+/* ---------- Crowd Entries table (brief 5.3) ---------- */
+.page-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.btn-outline {
+  padding: 9px 16px;
+  border: 1px solid #c4c9cf;
+  border-radius: 6px;
+  background: var(--color-card-bg);
+  color: var(--color-text);
+  cursor: pointer;
+}
+
+.btn-outline:hover {
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+}
+
+.table-card {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  background: var(--color-card-bg);
+  overflow: hidden; /* rounded corners also clip the grey header row */
+}
+
+.table-card.is-loading {
+  opacity: 0.5;
+  transition: opacity 0.2s;
+}
+
+.table-scroll {
+  overflow-x: auto; /* on narrow screens the table scrolls sideways instead of breaking */
+}
+
+.entries-table {
+  width: 100%;
+  border-collapse: collapse; /* single lines between cells */
+  font-size: 14px;
+}
+
+.entries-table th {
+  padding: 14px 20px;
+  background: #e9ecee; /* grey header row from Figma */
+  font-weight: 600;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.entries-table td {
+  padding: 10px 20px;
+  border-top: 1px solid var(--color-border);
+  color: #4b5563;
+  white-space: nowrap;
+}
+
+.entries-table tbody tr:hover {
+  background: #f9fafb;
+}
+
+.person {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.person-avatar {
+  width: 30px;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  border-radius: 50%;
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.person-avatar.male {
+  background: #6fa8a3; /* same colours as the demographics charts */
+}
+
+.person-avatar.female {
+  background: #8fcfc8;
+}
+
+.capitalize {
+  text-transform: capitalize; /* "female" -> "Female" */
+}
+
+.inside-badge {
+  padding: 3px 10px;
+  border-radius: 10px;
+  background: #dcfce7;
+  color: #15803d;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.muted-text {
+  color: var(--color-text-muted);
+  font-size: 12px;
+}
+
+.table-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 12px 20px;
+  border-top: 1px solid var(--color-border);
+}
+
+.table-summary {
+  color: var(--color-text-muted);
+  font-size: 13px;
+}
+
+/* ---------- Pagination ---------- */
+.pagination {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.page-button {
+  min-width: 32px;
+  height: 32px;
+  padding: 0 6px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--color-text);
+  cursor: pointer;
+}
+
+.page-button:hover:not(:disabled) {
+  background: var(--color-page-bg);
+}
+
+.page-button.is-current {
+  border-color: var(--color-text);
+  font-weight: 600;
+}
+
+.page-button:disabled {
+  color: #c4c9cf;
+  cursor: not-allowed;
+}
+
+.page-gap {
+  padding: 0 4px;
+  color: var(--color-text-muted);
+}
+
+/* Smaller desktop screens: stack the cards and charts */
+@media (max-width: 1000px) {
+  .stats-row,
+  .demographics-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- Sidebar ---------- */
+.sidebar {
+  position: sticky; /* stays in place while the page scrolls */
+  top: 0;
+  height: 100vh;
+  width: 250px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 16px 12px;
+  color: #ffffff;
+  /* dark top fading into teal, like the Figma sidebar */
+  background:
+    radial-gradient(circle at 80% 45%, rgba(13, 110, 104, 0.55), transparent 60%),
+    linear-gradient(180deg, #252b2b 0%, #12393a 55%, #0e3233 100%);
+  transition: width 0.2s ease;
+}
+
+.sidebar-collapsed {
+  width: 72px;
+}
+
+.sidebar-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 4px 6px 24px;
+}
+
+.sidebar-collapsed .sidebar-top {
+  justify-content: center;
+}
+
+.icon-button {
+  display: flex;
+  padding: 6px;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+.icon-button:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.sidebar-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1; /* pushes the Logout button to the bottom */
+}
+
+.nav-link {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 11px 14px;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 15px;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.nav-link:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.nav-link-active {
+  background: rgba(255, 255, 255, 0.25);
+  color: #ffffff;
+}
+
+/* white bar on the left of the active item */
+.nav-link-active::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 8px;
+  bottom: 8px;
+  width: 4px;
+  border-radius: 2px;
+  background: #ffffff;
+}
+
+.sidebar-collapsed .nav-link {
+  justify-content: center;
+}
+
+.logout-button {
+  width: 100%;
+  text-align: left;
+}
+
+/* ---------- Header ---------- */
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 10; /* stays above charts when scrolling */
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 32px;
+  background: var(--color-card-bg);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.header-title {
+  font-size: 18px;
+  font-weight: 500;
+}
+
+.header-divider {
+  width: 1px;
+  height: 26px;
+  background: #c4c9cf;
+}
+
+.header-error {
+  color: var(--color-down);
+  font-size: 14px;
+}
+
+/* Native <select> styled to look like the Figma dropdown:
+   pin icon on the left, chevron on the right. */
+.site-select {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.site-select svg {
+  position: absolute;
+  pointer-events: none; /* clicks go through the icons to the select */
+}
+
+.site-select svg:first-child {
+  left: 10px;
+}
+
+.site-select svg:last-child {
+  right: 10px;
+}
+
+.site-select select {
+  appearance: none; /* hide the browser's own arrow */
+  min-width: 180px;
+  padding: 8px 36px 8px 34px;
+  border: 1px solid #c4c9cf;
+  border-radius: 6px;
+  background: #ffffff;
+  color: var(--color-text);
+  font: inherit;
+  cursor: pointer;
+}
+
+.site-select select:focus {
+  outline: none;
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px rgba(42, 140, 134, 0.15);
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+/* ---------- Live alerts bell + panel (brief section 6) ---------- */
+.alerts {
+  position: relative; /* the panel is positioned under the bell */
+}
+
+.bell-button {
+  position: relative;
+  display: flex;
+  padding: 6px;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--color-text);
+  cursor: pointer;
+}
+
+.bell-button:hover {
+  background: var(--color-page-bg);
+}
+
+.bell-badge {
+  position: absolute;
+  top: 0;
+  right: 0;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 4px;
+  border-radius: 9px;
+  background: var(--color-down);
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 18px;
+  text-align: center;
+}
+
+.alerts-backdrop {
+  position: fixed;
+  inset: 0; /* covers the whole screen */
+  z-index: 20;
+}
+
+.alerts-panel {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  z-index: 21; /* above the backdrop */
+  width: 380px;
+  max-height: 460px;
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--radius);
+  background: var(--color-card-bg);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+}
+
+.alerts-panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.connection {
+  color: var(--color-down);
+  font-size: 12px;
+}
+
+.connection.is-on {
+  color: var(--color-up);
+}
+
+.alerts-empty {
+  margin: 0;
+  padding: 24px 16px;
+  color: var(--color-text-muted);
+  text-align: center;
+  font-size: 14px;
+}
+
+.alerts-list {
+  margin: 0;
+  padding: 0;
+  overflow-y: auto; /* scroll inside the panel */
+  list-style: none;
+}
+
+.alert-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 16px;
+  border-bottom: 1px solid var(--color-border);
+  border-left: 4px solid transparent;
+}
+
+/* Severity colours: high = red, medium = amber, low = green */
+.severity-high {
+  border-left-color: #dc2626;
+}
+
+.severity-medium {
+  border-left-color: #f59e0b;
+}
+
+.severity-low {
+  border-left-color: #16a34a;
+}
+
+.direction {
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.direction.entry {
+  color: var(--color-up);
+}
+
+.direction.exit {
+  color: var(--color-text-muted);
+}
+
+.alert-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.alert-text p {
+  margin: 0;
+  font-size: 13px;
+}
+
+.alert-time {
+  color: var(--color-text-muted);
+  font-size: 12px;
+}
+
+.severity-tag {
+  padding: 2px 8px;
+  border-radius: 10px;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.severity-high .severity-tag {
+  background: #fdecec;
+  color: #dc2626;
+}
+
+.severity-medium .severity-tag {
+  background: #fef3c7;
+  color: #b45309;
+}
+
+.severity-low .severity-tag {
+  background: #dcfce7;
+  color: #15803d;
+}
+
+/* ---------- "Live" badge on the Live Occupancy card ---------- */
+.live-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: 8px;
+  color: var(--color-text-muted);
+  font-size: 12px;
+  font-weight: 400;
+  vertical-align: middle;
+}
+
+.live-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #9ca3af;
+}
+
+.live-badge.is-live {
+  color: var(--color-up);
+}
+
+.live-badge.is-live .live-dot {
+  background: var(--color-up);
+  animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+  50% {
+    opacity: 0.3;
+  }
+}
+
+.avatar {
+  width: 38px;
+  height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: var(--color-primary);
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 600;
+}
