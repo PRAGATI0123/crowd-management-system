@@ -100,8 +100,10 @@ function EntriesTable({ siteId, timeZone, daysAgo }) {
     return <div className="empty-box">No visitors were recorded for this day.</div>;
   }
 
-  // "Showing 11-20 of 1,869 entries"
-  const firstRow = (page - 1) * PAGE_SIZE + 1;
+  // "Showing 11-20 of 1,869 entries". Use the page number from the response, so the text
+  // matches the rows on screen while the next page is still loading.
+  const shownPage = Number(result.pageNumber) || page;
+  const firstRow = (shownPage - 1) * PAGE_SIZE + 1;
   const lastRow = firstRow + records.length - 1;
 
   return (

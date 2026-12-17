@@ -43,11 +43,16 @@ function LoginPage() {
 
   return (
     <div className="login-page">
-      <h1 className="login-welcome">
-        Welcome to the
-        <br />
-        Crowd Management System
-      </h1>
+      <div className="login-intro">
+        <h1 className="login-welcome">
+          Welcome to the
+          <br />
+          Crowd Management System
+        </h1>
+        <p className="login-subtitle">
+          Live occupancy, footfall and alerts for every site, in one place.
+        </p>
+      </div>
 
       <div className="login-card">
         <div className="login-card-header">

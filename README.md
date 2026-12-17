@@ -11,7 +11,7 @@ It's a single-page dashboard where a venue operator can log in, see how crowded 
 ## Screenshots
 
 ### Login
-The login screen follows the Figma design. The password field has a show/hide toggle, and a wrong password shows an inline error under the form.
+The login screen follows the Figma layout. For the background I drew my own illustration (`public/login-bg.svg`): a city at night with a crowd in front and location pins for the sites. The password field has a show/hide toggle, and a wrong password shows an inline error under the form.
 
 ![Login page](docs/screenshots/login.png)
 
@@ -190,7 +190,7 @@ While building this I tested the endpoints directly and found a few things that 
 
 ## Known limitations
 
-- The Figma login page has an office photo in the background. I used a teal gradient instead because I couldn't export the image.
+- The Figma login page uses an office photo in the background. I couldn't export that image, so I made my own SVG illustration in the same colours instead.
 - The design shows profile photos, but the API doesn't have any, so I show initials instead.
 - The language switch (En / ع) from the design isn't built. It's not part of the brief.
 - If your session expires while you're on Crowd Entries, after logging in again you land on Overview instead of going back to Crowd Entries.
