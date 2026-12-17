@@ -4,7 +4,7 @@ This is my submission for the **Kloudspot Frontend Software Engineer** technical
 
 It's a single-page dashboard where a venue operator can log in, see how crowded a site is right now, compare today with yesterday, look at visitor demographics, get live entry/exit alerts, and go through every visitor's entry and exit in a paginated table. All the data comes from the backend APIs given in the Swagger docs, plus the Socket.IO server for live updates.
 
-**Live demo:** _(link coming soon)_
+**Live demo:** https://crowd-management-system-amber.vercel.app
 
 ---
 
@@ -208,7 +208,7 @@ While building this I tested the endpoints directly and found a few things that 
 
 ## Deployment
 
-The app is deployed on **Vercel**. Because it's a single-page app, `vercel.json` rewrites every path to `index.html`, so refreshing on `/entries` doesn't give a 404.
+The app is deployed on **Vercel** at https://crowd-management-system-amber.vercel.app and redeploys on every push to `main`. Because it's a single-page app, `vercel.json` rewrites every path to `index.html`, so refreshing on `/entries` doesn't give a 404.
 
 ---
 
